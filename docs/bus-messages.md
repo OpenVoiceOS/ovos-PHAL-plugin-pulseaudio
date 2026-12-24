@@ -47,7 +47,7 @@ A reply holds one field, `percent`. It does not tell you if the sink is muted.
 - After `mute.toggle`, the reply holds 0 when the sink is muted, and the level when it is not.
 - `get` gives the level also when the sink is muted.
 
-The replies to `get` and `get.sliding.panel` keep the context of the request. The other replies do not carry the context of the request.
+The replies to `get` and `get.sliding.panel` carry the context of the request, with `source` and `destination` swapped. The other replies do not carry the context of the request.
 
 ## Sound
 
