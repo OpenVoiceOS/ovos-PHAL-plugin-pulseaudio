@@ -62,7 +62,8 @@ The plugin does not ask PulseAudio for the default sink. It uses the first sink 
 
 - The plugin reads the volume and the mute state from PulseAudio one time, at the load. It does not see a later change that another program makes. A step then starts from the level that the plugin knows.
 - A volume change does not unmute a muted sink.
-- The plugin cuts a level to a whole percent, then to a whole PulseAudio step. A reply can be lower than the value that you sent. For `0.29`, the plugin sets 28 percent.
+- `mycroft.volume.set` and `mycroft.volume.set.gui` cut the level to a whole percent. For `0.29`, the plugin sets 28 percent.
+- The plugin then cuts each level to a whole PulseAudio step. This also applies to `increase` and `decrease`. A reply can be lower than the level that you asked for.
 - [ovos-skill-volume](https://github.com/OpenVoiceOS/ovos-skill-volume) cuts the reply to a whole percent. It can read one percent less than the value that you set.
 
 ---

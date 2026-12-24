@@ -79,12 +79,15 @@ for topic, percent, sound, answer in rows:
     check(f"{topic}: reply", reply(topic, handler), answer)
 
 
+backend = {node.name: ast.unparse(node) for node in classes["PulseAudio"].body if isinstance(node, ast.FunctionDef)}
+
+
 def sinks(handler):
     body = code(handler)
-    if "self.increase_volume(" in body or "self.decrease_volume(" in body:
-        backend = ast.unparse(classes["PulseAudio"])
-        return "all sinks" if "self.set_all_volumes_percent(volume)" in backend else "?"
-    return "the first sink"
+    body += "".join(code(name) for name in re.findall(r"self\.(\w+)\(", body) if name in methods)
+    called = re.findall(r"self\.pulseaudio\.(\w+)\(", body)
+    every = any("_all" in name or "self.set_all_" in backend[name] for name in called)
+    return "all sinks" if every else "the first sink"
 
 
 rows = table(SINKS, "| Message | Sinks that change |")
