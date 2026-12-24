@@ -15,7 +15,9 @@ The meaning of `percent` depends on the message:
 
 - In `set` and `set.gui`, it is the level, from 0 to 1.
 - In `increase` and `decrease`, it is the change of the level. A value of `0.10` is 10 percent of the full volume.
-- In a reply, it is the level, from 0 to 1.
+- In a reply, it is the level. A value of `1` is 100 percent.
+
+A reply can be above 1. This occurs when the sink is above 100 percent at the load of the plugin. The reply stays above 1 until the plugin sets a level.
 
 `play_sound` asks for the volume sound and must be a boolean.
 
